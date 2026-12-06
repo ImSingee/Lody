@@ -818,8 +818,8 @@ export async function cancelSessionTurn(
   }
 
   if (!isInterrupt || persistControlRequest) {
-    await runtime.sendResources.withSessionStore(sessionId, (sessionStore) => {
-      sessionStore.setState((draft: SessionDocDraft) => {
+    await runtime.sendResources.withSessionStore(sessionId, async (sessionStore) => {
+      await commitSessionState(sessionStore, (draft: SessionDocDraft) => {
         if (!isInterrupt) {
           for (const item of draft.mq ?? []) item.paused = true;
         }
