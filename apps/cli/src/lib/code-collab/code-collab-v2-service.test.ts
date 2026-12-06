@@ -119,9 +119,13 @@ describe('CodeCollabV2Service text RPC boundary', () => {
       await withWorkspace(async (workspaceRoot) => {
         const git = async (...args: string[]) =>
           (
-            await execFileAsync('git', ['-c', 'commit.gpgsign=false', ...args], {
-              cwd: workspaceRoot,
-            })
+            await execFileAsync(
+              'git',
+              ['-c', 'commit.gpgsign=false', '-c', 'core.autocrlf=false', ...args],
+              {
+                cwd: workspaceRoot,
+              }
+            )
           ).stdout.trim();
         await git('init', `--object-format=${objectFormat}`, '-b', 'main');
         await git('config', 'user.name', 'Test');
@@ -195,9 +199,13 @@ describe('CodeCollabV2Service text RPC boundary', () => {
     await withWorkspace(async (workspaceRoot) => {
       const git = async (...args: string[]) =>
         (
-          await execFileAsync('git', ['-c', 'commit.gpgsign=false', ...args], {
-            cwd: workspaceRoot,
-          })
+          await execFileAsync(
+            'git',
+            ['-c', 'commit.gpgsign=false', '-c', 'core.autocrlf=false', ...args],
+            {
+              cwd: workspaceRoot,
+            }
+          )
         ).stdout.trim();
       await initGitRepoWithCommit(workspaceRoot);
       await writeFile(path.join(workspaceRoot, 'healthy.txt'), 'before\n');
@@ -781,9 +789,13 @@ describe('CodeCollabV2Service text RPC boundary', () => {
     await withWorkspace(async (workspaceRoot) => {
       const git = async (...args: string[]) =>
         (
-          await execFileAsync('git', ['-c', 'commit.gpgsign=false', ...args], {
-            cwd: workspaceRoot,
-          })
+          await execFileAsync(
+            'git',
+            ['-c', 'commit.gpgsign=false', '-c', 'core.autocrlf=false', ...args],
+            {
+              cwd: workspaceRoot,
+            }
+          )
         ).stdout.trim();
       await git('init', '-b', 'main');
       await git('config', 'user.name', 'Test');
